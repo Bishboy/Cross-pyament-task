@@ -1,0 +1,23 @@
+// Dashboard Page - Main overview page
+// Shows wallet summary, balances, and chart
+
+import React from 'react'
+import WalletDisplay from '../components/WalletDisplay'
+import BalanceChart from '../components/BalanceChart'
+import CreateWalletForm from '../components/CreateWalletForm'
+
+function DashboardPage() {
+  return (
+    <div className="space-y-6">
+      <div className="mb-6">
+        <h1 className="text-3xl font-bold text-gray-800">Dashboard</h1>
+        <p className="text-gray-600 mt-1">Overview of your wallet and balances</p>
+      </div>
+      <CreateWalletForm />
+      <WalletDisplay />
+      <BalanceChart />
+    </div>
+  )
+}
+
+export default DashboardPage

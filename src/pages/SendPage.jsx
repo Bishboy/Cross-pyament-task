@@ -1,0 +1,28 @@
+// Send Page - Dedicated page for sending money
+
+import React from 'react'
+import SendMoney from '../components/SendMoney'
+import WalletDisplay from '../components/WalletDisplay'
+
+function SendPage() {
+  return (
+    <div className="space-y-6">
+      <div className="mb-6">
+        <h1 className="text-3xl font-bold text-gray-800">Send Money</h1>
+        <p className="text-gray-600 mt-1">Transfer funds to another wallet</p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-1">
+          <WalletDisplay />
+        </div>
+
+        <div className="lg:col-span-2">
+          <SendMoney />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default SendPage
