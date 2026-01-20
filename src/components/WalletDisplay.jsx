@@ -14,16 +14,16 @@ function WalletDisplay() {
 
   if (!email && !phone) {
     return (
-      <div className="bg-white p-6 rounded-lg shadow-md">
-        <h2 className="text-xl font-bold mb-4">Wallet</h2>
+      <div className="bg-white p-4 md:p-6 rounded-lg shadow-md">
+        <h2 className="text-lg md:text-xl font-bold mb-4">Wallet</h2>
         <p className="text-gray-600">No wallet created yet. Create one to get started!</p>
       </div>
     )
   }
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-md">
-      <h2 className="text-xl font-bold mb-4">My Wallet</h2>
+    <div className="bg-white p-4 md:p-6 rounded-lg shadow-md">
+      <h2 className="text-lg md:text-xl font-bold mb-4">My Wallet</h2>
       
       {isLoading && (
         <div className="text-blue-600 mb-4">Loading...</div>
@@ -42,7 +42,7 @@ function WalletDisplay() {
       
       <div className="space-y-2">
         <h3 className="font-semibold text-gray-800">Balances:</h3>
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="bg-blue-50 p-3 rounded">
             <div className="text-sm text-gray-600">USD</div>
             <div className="text-lg font-bold">${balances.USD.toFixed(2)}</div>

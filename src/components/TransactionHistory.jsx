@@ -41,8 +41,8 @@ function TransactionHistory() {
   }
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-md">
-      <h2 className="text-xl font-bold mb-4">Transaction History</h2>
+    <div className="bg-white p-4 md:p-6 rounded-lg shadow-md">
+      <h2 className="text-lg md:text-xl font-bold mb-4">Transaction History</h2>
       
       {transactions.length === 0 ? (
         <p className="text-gray-500 text-center py-8">No transactions yet. Make a deposit to get started!</p>
@@ -53,9 +53,9 @@ function TransactionHistory() {
               key={transaction.id}
               className="border border-gray-200 rounded-lg p-4 hover:bg-gray-50"
             >
-              <div className="flex justify-between items-start">
+              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
                 <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-2">
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
                     <span className={`px-2 py-1 rounded text-xs font-semibold ${getTypeColor(transaction.type)}`}>
                       {transaction.type.toUpperCase()}
                     </span>

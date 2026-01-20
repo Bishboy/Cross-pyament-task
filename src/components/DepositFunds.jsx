@@ -52,11 +52,11 @@ function DepositFunds() {
   }
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-md mb-6">
-      <h2 className="text-xl font-bold mb-4">Deposit Funds</h2>
+    <div className="bg-white p-4 md:p-6 rounded-lg shadow-md mb-4 md:mb-6">
+      <h2 className="text-lg md:text-xl font-bold mb-4">Deposit Funds</h2>
       
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="currency" className="block text-sm font-medium text-gray-700 mb-1">
               Currency

@@ -51,11 +51,11 @@ function BalanceChart() {
   }
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-md mb-6">
-      <h2 className="text-xl font-bold mb-4">Balance Overview</h2>
+    <div className="bg-white p-4 md:p-6 rounded-lg shadow-md mb-4 md:mb-6">
+      <h2 className="text-lg md:text-xl font-bold mb-4">Balance Overview</h2>
       
  
-      <ResponsiveContainer width="100%" height={300}>
+      <ResponsiveContainer width="100%" height={250} className="min-h-[250px]">
         <BarChart
           data={chartData}
           margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
