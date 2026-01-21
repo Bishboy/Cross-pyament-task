@@ -2,9 +2,10 @@
 // Think of a slice as a section of our Redux store that handles one type of data
 
 import { createSlice } from '@reduxjs/toolkit'
+import { loadWalletState, persistWalletState } from '../../utils/walletStorage'
 
  
-const initialState = {
+const baseState = {
   email: null,            
   phone: null,        
   balances: {           
@@ -17,6 +18,11 @@ const initialState = {
   error: null            
 }
 
+const persisted = loadWalletState()
+const initialState = persisted ? { ...baseState, ...persisted } : baseState
+
+const persist = (state) => persistWalletState(state)
+
 
 const walletSlice = createSlice({
   name: 'wallet',  
@@ -28,6 +34,7 @@ const walletSlice = createSlice({
       state.email = action.payload.email || null
       state.phone = action.payload.phone || null
       state.error = null  
+      persist(state)
     },
     
    
@@ -46,6 +53,7 @@ const walletSlice = createSlice({
       })
       
       state.error = null
+      persist(state)
     },
     
    
@@ -57,6 +65,7 @@ const walletSlice = createSlice({
     setError: (state, action) => {
       state.error = action.payload   
       state.isLoading = false        
+      persist(state)
     },
     
  
@@ -71,6 +80,7 @@ const walletSlice = createSlice({
         ...action.payload,
         timestamp: new Date().toISOString()
       })
+      persist(state)
     },
     
    
@@ -93,6 +103,7 @@ const walletSlice = createSlice({
       })
       
       state.error = null
+      persist(state)
     },
     
    
@@ -111,6 +122,7 @@ const walletSlice = createSlice({
       })
       
       state.error = null
+      persist(state)
     }
   }
 })

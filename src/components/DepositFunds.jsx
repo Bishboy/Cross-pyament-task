@@ -52,20 +52,20 @@ function DepositFunds() {
   }
 
   return (
-    <div className="bg-white p-4 md:p-6 rounded-lg shadow-md mb-4 md:mb-6">
-      <h2 className="text-lg md:text-xl font-bold mb-4">Deposit Funds</h2>
+    <div className="panel p-4 md:p-6 mb-4 md:mb-6">
+      <h2 className="panel-heading">Deposit Funds</h2>
       
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="currency" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="currency" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
               Currency
             </label>
             <select
               id="currency"
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="select"
             >
               <option value="USD">USD ($)</option>
               <option value="EUR">EUR (€)</option>
@@ -74,7 +74,7 @@ function DepositFunds() {
           </div>
           
           <div>
-            <label htmlFor="amount" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="amount" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
               Amount
             </label>
             <input
@@ -84,7 +84,7 @@ function DepositFunds() {
               onChange={(e) => setAmount(e.target.value)}
               step="0.01"
               min="0.01"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="input"
               placeholder="0.00"
               disabled={isLoading}
             />

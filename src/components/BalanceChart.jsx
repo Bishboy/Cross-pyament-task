@@ -39,7 +39,7 @@ function BalanceChart() {
     if (active && payload && payload.length) {
       const data = payload[0].payload
       return (
-        <div className="bg-white p-3 border border-gray-300 rounded shadow-lg">
+        <div className="bg-white dark:bg-gray-900 p-3 border border-gray-300 dark:border-gray-700 rounded shadow-lg">
           <p className="font-semibold">{data.currency}</p>
           <p className="text-blue-600">
             {data.symbol}{data.balance.toFixed(2)}
@@ -51,8 +51,8 @@ function BalanceChart() {
   }
 
   return (
-    <div className="bg-white p-4 md:p-6 rounded-lg shadow-md mb-4 md:mb-6">
-      <h2 className="text-lg md:text-xl font-bold mb-4">Balance Overview</h2>
+    <div className="panel p-4 md:p-6 mb-4 md:mb-6">
+      <h2 className="panel-heading">Balance Overview</h2>
       
  
       <ResponsiveContainer width="100%" height={250} className="min-h-[250px]">
@@ -66,12 +66,12 @@ function BalanceChart() {
           {/* XAxis shows the currency names (USD, EUR, NGN) */}
           <XAxis 
             dataKey="currency" 
-            tick={{ fill: '#374151' }}
+            tick={{ fill: '#E5E7EB' }}
           />
           
           {/* YAxis shows the balance amounts */}
           <YAxis 
-            tick={{ fill: '#374151' }}
+            tick={{ fill: '#E5E7EB' }}
             tickFormatter={(value) => `$${value.toFixed(0)}`}
           />
           
@@ -92,7 +92,7 @@ function BalanceChart() {
       </ResponsiveContainer>
       
      
-      <p className="text-sm text-gray-500 mt-4 text-center">
+      <p className="text-sm text-gray-500 dark:text-gray-300 mt-4 text-center">
         Hover over the bars to see exact amounts
       </p>
     </div>

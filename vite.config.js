@@ -14,4 +14,20 @@ export default defineConfig({
       ],
     },
   },
+  build: {
+    // Optimize chunk splitting for better performance
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          // Separate vendor chunks for better caching
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          'redux-vendor': ['react-redux', '@reduxjs/toolkit'],
+          'chart-vendor': ['recharts'],
+          'ui-vendor': ['react-toastify'],
+        },
+      },
+    },
+    // Increase chunk size warning limit (optional, but our chunks will be smaller now)
+    chunkSizeWarningLimit: 600,
+  },
 })

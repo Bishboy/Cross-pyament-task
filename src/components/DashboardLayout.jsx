@@ -6,38 +6,79 @@
 import React, { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useSelector } from 'react-redux'
+import { useTheme } from '../context/ThemeContext'
 
 function DashboardLayout() {
   const hasWallet = useSelector(state => state.wallet.email || state.wallet.phone)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const { theme, toggleTheme } = useTheme()
 
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false)
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col md:flex-row">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 flex flex-col md:flex-row">
       {/* Mobile Header with Hamburger Menu */}
-      <div className="md:hidden bg-blue-900 text-white p-4 flex items-center justify-between">
+      <div className="md:hidden bg-blue-900 dark:bg-blue-950 text-white p-4 flex items-center justify-between gap-2">
         <div>
           <h1 className="text-lg font-bold">Payment Dashboard</h1>
           <p className="text-xs text-blue-300">Cross-Border Payments</p>
         </div>
-        <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="p-2 rounded-md hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          aria-label="Toggle menu"
-        >
-          {isMobileMenuOpen ? (
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          ) : (
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          )}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="p-2 rounded-md bg-blue-800 hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-300"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            <span className="sr-only">{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+            {theme === 'dark' ? (
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path d="M12 2v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                <path d="M12 20v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                <path d="M4.93 4.93 6.34 6.34" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                <path d="M17.66 17.66l1.41 1.41" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                <path d="M2 12h2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                <path d="M20 12h2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                <path d="M4.93 19.07l1.41-1.41" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                <path d="M17.66 6.34l1.41-1.41" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            ) : (
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M21 13.2A7.5 7.5 0 0 1 10.8 3a6 6 0 1 0 10.2 10.2Z"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            )}
+          </button>
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="p-2 rounded-md hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            aria-label="Toggle menu"
+          >
+            {isMobileMenuOpen ? (
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu Overlay */}
@@ -52,32 +93,112 @@ function DashboardLayout() {
       <aside
         className={`
           fixed md:static inset-y-0 left-0 z-50
-          w-64 bg-blue-900 text-white flex flex-col
+          w-64 bg-blue-900 dark:bg-blue-950 text-white flex flex-col
           transform transition-transform duration-300 ease-in-out
           ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
         `}
       >
         {/* Desktop Header */}
-        <div className="hidden md:block p-6 border-b border-blue-800">
-          <h1 className="text-xl font-bold">Payment Dashboard</h1>
-          <p className="text-sm text-blue-300 mt-1">Cross-Border Payments</p>
+        <div className="hidden md:block p-6 border-b border-blue-800/70">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h1 className="text-xl font-bold">Payment Dashboard</h1>
+              <p className="text-sm text-blue-200 mt-1">Cross-Border Payments</p>
+            </div>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="p-2 rounded-md bg-blue-800 hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-300"
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              <span className="sr-only">{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+              {theme === 'dark' ? (
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path d="M12 2v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M12 20v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M4.93 4.93 6.34 6.34" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M17.66 17.66l1.41 1.41" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M2 12h2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M20 12h2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M4.93 19.07l1.41-1.41" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M17.66 6.34l1.41-1.41" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              ) : (
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M21 13.2A7.5 7.5 0 0 1 10.8 3a6 6 0 1 0 10.2 10.2Z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Close Button */}
-        <div className="md:hidden p-4 border-b border-blue-800 flex items-center justify-between">
+        <div className="md:hidden p-4 border-b border-blue-800 flex items-center justify-between gap-2">
           <div>
             <h1 className="text-lg font-bold">Payment Dashboard</h1>
             <p className="text-xs text-blue-300">Cross-Border Payments</p>
           </div>
-          <button
-            onClick={closeMobileMenu}
-            className="p-2 rounded-md hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            aria-label="Close menu"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="p-2 rounded-md bg-blue-800 hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-300"
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              <span className="sr-only">{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+              {theme === 'dark' ? (
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path d="M12 2v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M12 20v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M4.93 4.93 6.34 6.34" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M17.66 17.66l1.41 1.41" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M2 12h2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M20 12h2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M4.93 19.07l1.41-1.41" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M17.66 6.34l1.41-1.41" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              ) : (
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M21 13.2A7.5 7.5 0 0 1 10.8 3a6 6 0 1 0 10.2 10.2Z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              )}
+            </button>
+            <button
+              onClick={closeMobileMenu}
+              className="p-2 rounded-md hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              aria-label="Close menu"
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
         </div>
 
         <nav className="flex-1 p-4 space-y-2 overflow-y-auto">

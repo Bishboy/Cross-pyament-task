@@ -14,46 +14,46 @@ function WalletDisplay() {
 
   if (!email && !phone) {
     return (
-      <div className="bg-white p-4 md:p-6 rounded-lg shadow-md">
-        <h2 className="text-lg md:text-xl font-bold mb-4">Wallet</h2>
-        <p className="text-gray-600">No wallet created yet. Create one to get started!</p>
+      <div className="panel p-4 md:p-6">
+        <h2 className="panel-heading">Wallet</h2>
+        <p className="muted">No wallet created yet. Create one to get started!</p>
       </div>
     )
   }
 
   return (
-    <div className="bg-white p-4 md:p-6 rounded-lg shadow-md">
-      <h2 className="text-lg md:text-xl font-bold mb-4">My Wallet</h2>
+    <div className="panel p-4 md:p-6">
+      <h2 className="panel-heading">My Wallet</h2>
       
       {isLoading && (
-        <div className="text-blue-600 mb-4">Loading...</div>
+        <div className="text-blue-400 mb-4">Loading...</div>
       )}
       
       {error && (
-        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+        <div className="bg-red-100 dark:bg-red-900/50 border border-red-400 dark:border-red-700 text-red-700 dark:text-red-200 px-4 py-3 rounded mb-4">
           Error: {error}
         </div>
       )}
       
       <div className="mb-4">
-        {email && <p className="text-gray-700"><strong>Email:</strong> {email}</p>}
-        {phone && <p className="text-gray-700"><strong>Phone:</strong> {phone}</p>}
+        {email && <p className="text-gray-700 dark:text-gray-100"><strong>Email:</strong> {email}</p>}
+        {phone && <p className="text-gray-700 dark:text-gray-100"><strong>Phone:</strong> {phone}</p>}
       </div>
       
       <div className="space-y-2">
-        <h3 className="font-semibold text-gray-800">Balances:</h3>
+        <h3 className="font-semibold text-gray-800 dark:text-gray-100">Balances:</h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="bg-blue-50 p-3 rounded">
-            <div className="text-sm text-gray-600">USD</div>
-            <div className="text-lg font-bold">${balances.USD.toFixed(2)}</div>
+          <div className="bg-blue-50 dark:bg-blue-900/40 p-3 rounded">
+            <div className="text-sm text-gray-600 dark:text-gray-200">USD</div>
+            <div className="text-lg font-bold text-gray-900 dark:text-white">${balances.USD.toFixed(2)}</div>
           </div>
-          <div className="bg-green-50 p-3 rounded">
-            <div className="text-sm text-gray-600">EUR</div>
-            <div className="text-lg font-bold">€{balances.EUR.toFixed(2)}</div>
+          <div className="bg-green-50 dark:bg-green-900/40 p-3 rounded">
+            <div className="text-sm text-gray-600 dark:text-gray-200">EUR</div>
+            <div className="text-lg font-bold text-gray-900 dark:text-white">€{balances.EUR.toFixed(2)}</div>
           </div>
-          <div className="bg-yellow-50 p-3 rounded">
-            <div className="text-sm text-gray-600">NGN</div>
-            <div className="text-lg font-bold">₦{balances.NGN.toFixed(2)}</div>
+          <div className="bg-yellow-50 dark:bg-yellow-900/40 p-3 rounded">
+            <div className="text-sm text-gray-600 dark:text-gray-200">NGN</div>
+            <div className="text-lg font-bold text-gray-900 dark:text-white">₦{balances.NGN.toFixed(2)}</div>
           </div>
         </div>
       </div>

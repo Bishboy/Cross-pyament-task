@@ -111,33 +111,33 @@ function SwapCurrency() {
   }
 
   return (
-    <div className="bg-white p-4 md:p-6 rounded-lg shadow-md mb-4 md:mb-6">
-      <h2 className="text-lg md:text-xl font-bold mb-4">Swap Currency</h2>
+    <div className="panel p-4 md:p-6 mb-4 md:mb-6">
+      <h2 className="panel-heading">Swap Currency</h2>
       
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label htmlFor="fromCurrency" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="fromCurrency" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
               From
             </label>
             <select
               id="fromCurrency"
               value={fromCurrency}
               onChange={(e) => setFromCurrency(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="select"
               disabled={isLoading}
             >
               <option value="USD">USD ($)</option>
               <option value="EUR">EUR (€)</option>
               <option value="NGN">NGN (₦)</option>
             </select>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-gray-500 dark:text-gray-300 mt-1">
               Balance: {getCurrencySymbol(fromCurrency)}{balances[fromCurrency].toFixed(2)}
             </p>
           </div>
           
           <div>
-            <label htmlFor="amount" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="amount" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
               Amount
             </label>
             <input
@@ -147,40 +147,40 @@ function SwapCurrency() {
               onChange={(e) => setAmount(e.target.value)}
               step="0.01"
               min="0.01"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="input"
               placeholder="0.00"
               disabled={isLoading}
             />
           </div>
           
           <div>
-            <label htmlFor="toCurrency" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="toCurrency" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
               To
             </label>
             <select
               id="toCurrency"
               value={toCurrency}
               onChange={(e) => setToCurrency(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="select"
               disabled={isLoading}
             >
               <option value="USD">USD ($)</option>
               <option value="EUR">EUR (€)</option>
               <option value="NGN">NGN (₦)</option>
             </select>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-gray-500 dark:text-gray-300 mt-1">
               Balance: {getCurrencySymbol(toCurrency)}{balances[toCurrency].toFixed(2)}
             </p>
           </div>
         </div>
         
         {exchangeRate && fromCurrency !== toCurrency && (
-          <div className="bg-blue-50 p-3 rounded-md">
-            <p className="text-sm text-gray-700">
+          <div className="bg-blue-50 dark:bg-blue-900/40 p-3 rounded-md">
+            <p className="text-sm text-gray-700 dark:text-gray-200">
               <strong>Exchange Rate:</strong> 1 {fromCurrency} = {exchangeRate.toFixed(4)} {toCurrency}
             </p>
             {convertedAmount !== null && (
-              <p className="text-sm text-gray-700 mt-1">
+              <p className="text-sm text-gray-700 dark:text-gray-200 mt-1">
                 <strong>You will receive:</strong> {getCurrencySymbol(toCurrency)}{convertedAmount.toFixed(2)}
               </p>
             )}
@@ -188,8 +188,8 @@ function SwapCurrency() {
         )}
         
         {!exchangeRate && fromCurrency !== toCurrency && (
-          <div className="bg-yellow-50 p-3 rounded-md">
-            <p className="text-sm text-yellow-700">
+          <div className="bg-yellow-50 dark:bg-yellow-900/40 p-3 rounded-md">
+            <p className="text-sm text-yellow-700 dark:text-yellow-200">
               Loading exchange rate...
             </p>
           </div>
