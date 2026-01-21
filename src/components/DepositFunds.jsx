@@ -52,7 +52,7 @@ function DepositFunds() {
   }
 
   return (
-    <div className="panel p-4 md:p-6 mb-4 md:mb-6">
+    <div className="panel p-4 md:p-6 mb-4 md:mb-6 ">
       <h2 className="panel-heading">Deposit Funds</h2>
       
       <form onSubmit={handleSubmit} className="space-y-4">

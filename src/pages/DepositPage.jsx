@@ -12,12 +12,12 @@ function DepositPage() {
         <p className="text-sm md:text-base text-gray-600 dark:text-gray-300 mt-1">Add money to your wallet</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
+      <div className="grid grid-cols-1  gap-4 md:gap-6">
         <div className="lg:col-span-1">
           <WalletDisplay />
         </div>
 
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-1">
           <DepositFunds />
         </div>
       </div>

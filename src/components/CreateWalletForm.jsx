@@ -12,6 +12,8 @@ function CreateWalletForm() {
   
   const existingEmail = useSelector(state => state.wallet.email)
   const existingPhone = useSelector(state => state.wallet.phone)
+  const error = useSelector(state => state.wallet.error)
+  const isLoading = useSelector(state => state.wallet.isLoading)
   
  
   if (existingEmail || existingPhone) {
@@ -43,6 +45,16 @@ function CreateWalletForm() {
   return (
     <div className="panel p-4 md:p-6 mb-4 md:mb-6">
       <h2 className="panel-heading">Create Wallet</h2>
+      
+      {error && (
+        <div className="bg-red-100 dark:bg-red-900/50 border border-red-400 dark:border-red-700 text-red-700 dark:text-red-200 px-4 py-3 rounded mb-4">
+          Error: {error}
+        </div>
+      )}
+      
+      {isLoading && (
+        <div className="text-blue-600 dark:text-blue-400 mb-4">Creating wallet...</div>
+      )}
       
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
