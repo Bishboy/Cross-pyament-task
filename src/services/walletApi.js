@@ -12,12 +12,9 @@
  */
 export const depositFunds = async (currency, amount) => {
   await new Promise(resolve => setTimeout(resolve, 1500))
-  
- 
   if (Math.random() > 0.9) {
     throw new Error('Deposit failed. Please try again.')
   }
-  
   
   return {
     success: true,

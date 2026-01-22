@@ -12,11 +12,15 @@ import { depositMoney, setLoading, setError, clearError } from '../store/slices/
 import { depositFunds } from '../services/walletApi'
 
 function DepositFunds() {
-  const [amount, setAmount] = useState('')
-  const [currency, setCurrency] = useState('USD')
-  const [isLoading, setIsLoading] = useState(false)  
+  // const [amount, setAmount] = useState('')
+  // const [currency, setCurrency] = useState('USD')
+  // const [isLoading, setIsLoading] = useState(false) 
   
-  const dispatch = useDispatch()
+  const [amount, setAmount] = useState("")
+  const [currency, setCurrency] = useState("USD")
+  const [isLoading, setIsLoading] = useState(false)
+  
+  const dispatch = useDispatch();
   const hasWallet = useSelector(state => state.wallet.email || state.wallet.phone)
   
   if (!hasWallet) {

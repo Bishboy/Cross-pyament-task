@@ -1,16 +1,27 @@
 // This component shows how to READ data from Redux
 // It displays the current wallet balances
 
-import React from 'react'
-import { useSelector } from 'react-redux'
+import React, { useEffect } from 'react'
+import { useSelector, useDispatch } from 'react-redux'
+import { clearError } from '../store/slices/walletSlice'
 
 function WalletDisplay() {
- 
+  const dispatch = useDispatch()
   const balances = useSelector(state => state.wallet.balances)
   const email = useSelector(state => state.wallet.email)
   const phone = useSelector(state => state.wallet.phone)
   const isLoading = useSelector(state => state.wallet.isLoading)
   const error = useSelector(state => state.wallet.error)
+
+  // Auto-dismiss error after 7 seconds
+  useEffect(() => {
+    if (error) {
+      const timer = setTimeout(() => {
+        dispatch(clearError())
+      }, 7000)
+      return () => clearTimeout(timer)
+    }
+  }, [error, dispatch])
 
   if (!email && !phone) {
     return (
@@ -30,8 +41,17 @@ function WalletDisplay() {
       )}
       
       {error && (
-        <div className="bg-red-100 dark:bg-red-900/50 border border-red-400 dark:border-red-700 text-red-700 dark:text-red-200 px-4 py-3 rounded mb-4">
-          Error: {error}
+        <div className="bg-red-100 dark:bg-red-900/50 border border-red-400 dark:border-red-700 text-red-700 dark:text-red-200 px-4 py-3 rounded mb-4 flex items-center justify-between gap-3">
+          <span>Error: {error}</span>
+          <button
+            onClick={() => dispatch(clearError())}
+            className="flex-shrink-0 text-red-700 dark:text-red-200 hover:text-red-900 dark:hover:text-red-100 focus:outline-none focus:ring-2 focus:ring-red-500 rounded p-1"
+            aria-label="Close error message"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
       )}
       
