@@ -10,10 +10,11 @@ module.exports = {
     '^.+\\.(js|jsx)$': 'babel-jest',
   },
   transformIgnorePatterns: [
-    'node_modules/(?!(recharts)/)'
+    'node_modules/(?!(recharts|@reduxjs/toolkit)/)'
   ],
   testMatch: [
     '**/__tests__/**/*.test.[jt]s?(x)',
     '**/?(*.)+(spec|test).[jt]s?(x)'
   ],
+  moduleFileExtensions: ['js', 'jsx', 'json'],
 }
