@@ -4,6 +4,8 @@
 import React, { useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { createWallet, setLoading, setError, clearError } from '../store/slices/walletSlice'
+import FormInput from './FormInput'
+import FormButton from './FormButton'
 
 function CreateWalletForm() {
   const [email, setEmail] = useState('')
@@ -75,42 +77,29 @@ function CreateWalletForm() {
       )}
       
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
-            Email (optional)
-          </label>
-          <input
-            type="email"
-            id="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="input"
-            placeholder="your@email.com"
-          />
-        </div>
+        <FormInput
+          id="email"
+          label="Email (optional)"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="your@email.com"
+        />
         
         <div className="text-center text-gray-500 dark:text-gray-300">OR</div>
         
-        <div>
-          <label htmlFor="phone" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
-            Phone Number (optional)
-          </label>
-          <input
-            type="tel"
-            id="phone"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            className="input"
-            placeholder="+1234567890"
-          />
-        </div>
+        <FormInput
+          id="phone"
+          label="Phone Number (optional)"
+          type="tel"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          placeholder="+1234567890"
+        />
         
-        <button
-          type="submit"
-          className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        >
+        <FormButton variant="primary">
           Create Wallet
-        </button>
+        </FormButton>
       </form>
     </div>
   )

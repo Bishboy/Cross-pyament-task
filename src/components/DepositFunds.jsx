@@ -10,6 +10,9 @@ import { useDispatch, useSelector } from 'react-redux'
 import { toast } from 'react-toastify'
 import { depositMoney, setLoading, setError, clearError } from '../store/slices/walletSlice'
 import { depositFunds } from '../services/walletApi'
+import FormInput from './FormInput'
+import FormSelect from './FormSelect'
+import FormButton from './FormButton'
 
 function DepositFunds() {
   // const [amount, setAmount] = useState('')
@@ -61,47 +64,38 @@ function DepositFunds() {
       
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label htmlFor="currency" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
-              Currency
-            </label>
-            <select
-              id="currency"
-              value={currency}
-              onChange={(e) => setCurrency(e.target.value)}
-              className="select"
-            >
-              <option value="USD">USD ($)</option>
-              <option value="EUR">EUR (€)</option>
-              <option value="NGN">NGN (₦)</option>
-            </select>
-          </div>
+          <FormSelect
+            id="currency"
+            label="Currency"
+            value={currency}
+            onChange={(e) => setCurrency(e.target.value)}
+            disabled={isLoading}
+          >
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="NGN">NGN (₦)</option>
+          </FormSelect>
           
-          <div>
-            <label htmlFor="amount" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
-              Amount
-            </label>
-            <input
-              type="number"
-              id="amount"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              step="0.01"
-              min="0.01"
-              className="input"
-              placeholder="0.00"
-              disabled={isLoading}
-            />
-          </div>
+          <FormInput
+            id="amount"
+            label="Amount"
+            type="number"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            step="0.01"
+            min="0.01"
+            placeholder="0.00"
+            disabled={isLoading}
+            required
+          />
         </div>
         
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 disabled:bg-gray-400 disabled:cursor-not-allowed"
+        <FormButton
+          variant="success"
+          isLoading={isLoading}
         >
-          {isLoading ? 'Processing...' : 'Deposit'}
-        </button>
+          Deposit
+        </FormButton>
       </form>
     </div>
   )

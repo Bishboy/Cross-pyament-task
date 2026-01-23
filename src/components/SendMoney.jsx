@@ -6,6 +6,9 @@ import { useDispatch, useSelector } from 'react-redux'
 import { toast } from 'react-toastify'
 import { sendMoney as sendMoneyAction, setError, clearError } from '../store/slices/walletSlice'
 import { sendMoney } from '../services/walletApi'
+import FormInput from './FormInput'
+import FormSelect from './FormSelect'
+import FormButton from './FormButton'
 
 function SendMoney() {
   // Local state for form inputs
@@ -74,67 +77,55 @@ function SendMoney() {
       <h2 className="panel-heading">Send Money</h2>
       
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label htmlFor="recipient" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
-            Recipient (Email or Phone)
-          </label>
-          <input
-            type="text"
-            id="recipient"
-            value={recipient}
-            onChange={(e) => setRecipient(e.target.value)}
-            className="input"
-            placeholder="user@example.com or +1234567890"
-            disabled={isLoading}
-          />
-        </div>
+        <FormInput
+          id="recipient"
+          label="Recipient (Email or Phone)"
+          type="text"
+          value={recipient}
+          onChange={(e) => setRecipient(e.target.value)}
+          placeholder="user@example.com or +1234567890"
+          disabled={isLoading}
+          required
+        />
         
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="currency" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
-              Currency
-            </label>
-            <select
+            <FormSelect
               id="currency"
+              label="Currency"
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
-              className="select"
               disabled={isLoading}
             >
               <option value="USD">USD ($)</option>
               <option value="EUR">EUR (€)</option>
               <option value="NGN">NGN (₦)</option>
-            </select>
+            </FormSelect>
             <p className="text-xs text-gray-500 dark:text-gray-300 mt-1">
               Balance: {getCurrencySymbol(currency)}{balances[currency].toFixed(2)}
             </p>
           </div>
           
-          <div>
-            <label htmlFor="amount" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
-              Amount
-            </label>
-            <input
-              type="number"
-              id="amount"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              step="0.01"
-              min="0.01"
-              className="input"
-              placeholder="0.00"
-              disabled={isLoading}
-            />
-          </div>
+          <FormInput
+            id="amount"
+            label="Amount"
+            type="number"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            step="0.01"
+            min="0.01"
+            placeholder="0.00"
+            disabled={isLoading}
+            required
+          />
         </div>
         
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="w-full bg-purple-600 text-white py-2 px-4 rounded-md hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:bg-gray-400 disabled:cursor-not-allowed"
+        <FormButton
+          variant="purple"
+          isLoading={isLoading}
         >
-          {isLoading ? 'Sending...' : 'Send Money'}
-        </button>
+          Send Money
+        </FormButton>
       </form>
     </div>
   )

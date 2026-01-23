@@ -7,6 +7,9 @@ import { useDispatch, useSelector } from 'react-redux'
 import { toast } from 'react-toastify'
 import { swapCurrency, setError, clearError } from '../store/slices/walletSlice'
 import { getExchangeRate } from '../services/fxApi'
+import FormInput from './FormInput'
+import FormSelect from './FormSelect'
+import FormButton from './FormButton'
 
 function SwapCurrency() {
   const [fromCurrency, setFromCurrency] = useState('USD')
@@ -117,57 +120,47 @@ function SwapCurrency() {
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label htmlFor="fromCurrency" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
-              From
-            </label>
-            <select
+            <FormSelect
               id="fromCurrency"
+              label="From"
               value={fromCurrency}
               onChange={(e) => setFromCurrency(e.target.value)}
-              className="select"
               disabled={isLoading}
             >
               <option value="USD">USD ($)</option>
               <option value="EUR">EUR (€)</option>
               <option value="NGN">NGN (₦)</option>
-            </select>
+            </FormSelect>
             <p className="text-xs text-gray-500 dark:text-gray-300 mt-1">
               Balance: {getCurrencySymbol(fromCurrency)}{balances[fromCurrency].toFixed(2)}
             </p>
           </div>
           
-          <div>
-            <label htmlFor="amount" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
-              Amount
-            </label>
-            <input
-              type="number"
-              id="amount"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              step="0.01"
-              min="0.01"
-              className="input"
-              placeholder="0.00"
-              disabled={isLoading}
-            />
-          </div>
+          <FormInput
+            id="amount"
+            label="Amount"
+            type="number"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            step="0.01"
+            min="0.01"
+            placeholder="0.00"
+            disabled={isLoading}
+            required
+          />
           
           <div>
-            <label htmlFor="toCurrency" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
-              To
-            </label>
-            <select
+            <FormSelect
               id="toCurrency"
+              label="To"
               value={toCurrency}
               onChange={(e) => setToCurrency(e.target.value)}
-              className="select"
               disabled={isLoading}
             >
               <option value="USD">USD ($)</option>
               <option value="EUR">EUR (€)</option>
               <option value="NGN">NGN (₦)</option>
-            </select>
+            </FormSelect>
             <p className="text-xs text-gray-500 dark:text-gray-300 mt-1">
               Balance: {getCurrencySymbol(toCurrency)}{balances[toCurrency].toFixed(2)}
             </p>
@@ -195,13 +188,13 @@ function SwapCurrency() {
           </div>
         )}
         
-        <button
-          type="submit"
-          disabled={isLoading || !exchangeRate || fromCurrency === toCurrency}
-          className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-not-allowed"
+        <FormButton
+          variant="primary"
+          isLoading={isLoading}
+          disabled={!exchangeRate || fromCurrency === toCurrency}
         >
-          {isLoading ? 'Swapping...' : 'Swap Currency'}
-        </button>
+          Swap Currency
+        </FormButton>
       </form>
     </div>
   )
